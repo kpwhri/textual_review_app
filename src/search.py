@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 
-def main(pattern_file: Path, corpus_file: Path, context_length=180, max_window=500):
+def search(pattern_file: Path, corpus_file: Path, context_length=180, max_window=500):
     """
 
     Args:
@@ -43,14 +43,19 @@ def main(pattern_file: Path, corpus_file: Path, context_length=180, max_window=5
                             'precontext': text[max(m.start() - context_length, 0): m.start()],
                             'match': m.group(),
                             'postcontext': text[m.end(): m.end() + context_length],
-                            'pretext': text[max(m.start() - max_window, 0): m.start()],  # TODO: configure how much to show
+                            'pretext': text[max(m.start() - max_window, 0): m.start()],
+                            # TODO: configure how much to show
                             'posttext': text[m.end(): m.end() + max_window],  # TODO: configure how much to show
                             'start_index': m.start(),
                             'end_index': m.end(),
                         }) + '\n')
 
 
-if __name__ == '__main__':
+def main():
     import sys
 
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    search(Path(sys.argv[1]), Path(sys.argv[2]))
+
+
+if __name__ == '__main__':
+    main()
