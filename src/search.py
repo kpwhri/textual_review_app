@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 
-def search(pattern_file: Path, corpus_file: Path, context_length=180, max_window=500):
+def search(pattern_file: Path, corpus_file: Path, context_length=180, max_window=1000):
     """
 
     Args:

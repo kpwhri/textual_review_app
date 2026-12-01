@@ -100,18 +100,18 @@ Textual-serve doesn't currently have a way to add authentication. One approach f
 
         reverse_proxy localhost:8081 {
             transport http {
-                versions h1
+                versions 1.1
             }
         }
     }
 }
 ```
 * Launch `textual_review_app`
-  * `python /path/to/config.toml --port 8081 --public-url SERVER_NAME`
+  * `textual-review-web /path/to/config.toml --port 8081 --public-url SERVER_NAME`
   * `SERVER_NAME` should be the URL that the user is accessing (see below)
 * Launch caddy: `C:\caddy\caddy.exe run`
 
-***SERVER_NAME***: computer name, and may require `http` prefix (e.g., `http://pc123.example.com:8080`)
+***SERVER_NAME***: computer name, and may require `http` prefix (e.g., `http://pc123.example.com:8080/review`)
 
 
 ## Reviewer Instructions
